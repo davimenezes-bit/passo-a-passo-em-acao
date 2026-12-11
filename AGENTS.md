@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- Keep Barber House business content and booking URL construction in `src/data/barber-house.ts` so the page and rule tests share one source of truth.
