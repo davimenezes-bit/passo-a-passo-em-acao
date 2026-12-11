@@ -1,0 +1,7 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { Eyebrow, ServiceMenu } from "@/components/barber/editorial";
+import { GALLERY_IMAGES, pageHead } from "@/data/barber-house";
+export const Route = createFileRoute("/servicos")({ head: () => pageHead("Serviços & Valores | Barber House", "Corte masculino R$ 45, barba R$ 40, combo R$ 75 e mais. Confira os valores e selecione seu horário na Barber House.", GALLERY_IMAGES.beard), component: Services });
+function Services() {
+  return <><section className="page-container grid gap-10 pt-14 pb-12 sm:pt-20 lg:grid-cols-[1.5fr_0.5fr]"><div><Eyebrow>O menu / Barber House</Eyebrow><h1 className="display-tight text-5xl sm:text-7xl">Serviços<br />& <span className="text-primary">valores.</span></h1><p className="mt-6 max-w-lg text-sm leading-7 text-muted-foreground">Do corte ao último detalhe. Escolha seu cuidado, confira o valor e reserve um tempo para você.</p></div><figure className="group hidden overflow-hidden lg:block"><img src={GALLERY_IMAGES.beard} alt="Cuidado profissional com barba e navalha" className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" /></figure></section><section className="page-container pb-20 sm:pb-28"><ServiceMenu /><p className="mt-7 font-mono text-xs leading-6 text-muted-foreground">Durações estimadas · Segunda a Sábado, 09h às 20h</p></section></>;
+}

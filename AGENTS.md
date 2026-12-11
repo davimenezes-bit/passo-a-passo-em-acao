@@ -32,3 +32,6 @@ use the editor.
 ## Architecture
 
 - Keep Barber House business content and booking URL construction in `src/data/barber-house.ts` so the page and rule tests share one source of truth.
+
+- Use TanStack file routes for the four public pages and keep persistent navigation in the root shell so every page shares the same chrome.
+- Keep simulated availability helpers in the business data module and store tentative selections only in browser localStorage; WhatsApp confirmation remains authoritative.

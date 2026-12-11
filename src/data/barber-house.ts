@@ -64,3 +64,51 @@ export function whatsappUrl(message: string) {
 export function serviceWhatsAppUrl(serviceName: string) {
   return whatsappUrl(`Olá! Gostaria de agendar: ${serviceName} na Barber House`);
 }
+
+export const SERVICE_DURATIONS = [30, 30, 45, 30, 15, 15] as const;
+export const TIME_SLOTS = ["09:30", "11:00", "14:30", "16:00", "18:30"] as const;
+export const BOOKING_STORAGE_KEY = "barber-house-reservations-v1";
+export type BookingDay = { iso: string; day: number; weekday: string; month: string };
+export type LocalReservation = { date: string; time: string; service: string };
+
+export function upcomingBookingDays(now: Date, count = 7): BookingDay[] {
+  const local = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Belem", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now);
+  const part = (type: string) => local.find((item) => item.type === type)?.value ?? "01";
+  const date = new Date(`${part("year")}-${part("month")}-${part("day")}T12:00:00Z`);
+  const days: BookingDay[] = [];
+  while (days.length < count) {
+    if (date.getUTCDay() !== 0) {
+      days.push({ iso: date.toISOString().slice(0, 10), day: date.getUTCDate(), weekday: new Intl.DateTimeFormat("pt-BR", { weekday: "short", timeZone: "UTC" }).format(date), month: new Intl.DateTimeFormat("pt-BR", { month: "long", timeZone: "UTC" }).format(date) });
+    }
+    date.setUTCDate(date.getUTCDate() + 1);
+  }
+  return days;
+}
+
+export function slotStatus(dayIndex: number, date: string, time: string, reservations: LocalReservation[]) {
+  if (reservations.some((item) => item.date === date && item.time === time)) return "reserved";
+  if (dayIndex === 0 || (dayIndex % 2 === 1 ? time === "11:00" : time === "16:00")) return "occupied";
+  return "available";
+}
+
+export function parseReservations(raw: string | null): LocalReservation[] {
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((item): item is LocalReservation => typeof item === "object" && item !== null && typeof item.date === "string" && typeof item.time === "string" && typeof item.service === "string");
+  } catch { return []; }
+}
+
+export function bookingMessage(day: number, time: string, service: string) {
+  return `Olá! Vim pelo site da Barber House. Gostaria de confirmar meu agendamento para o *Dia ${day}* às *${time}* — Serviço: *${service}*.`;
+}
+
+export function pageHead(title: string, description: string, image?: string) {
+  return { meta: [
+    { title }, { name: "description", content: description },
+    { property: "og:title", content: title }, { property: "og:description", content: description },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
+    ...(image ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : []),
+  ] };
+}

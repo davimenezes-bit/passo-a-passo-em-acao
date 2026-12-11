@@ -1,5 +1,7 @@
 # Barber House
 
-- [x] Criar a identidade editorial e a página única com todos os conteúdos do briefing
-- [x] Ligar agendamentos, promoções, Instagram e rota aos respectivos links
-- [x] Validar preços, mensagens de agendamento, apresentação mobile e funcionamento no navegador
+- [ ] Create four pages with shared navigation, footer and editorial motion
+- [ ] Add simulated availability, service preselection and local reservation persistence
+- [ ] Add exact WhatsApp summary and copy fallback
+- [ ] Verify rules and the booking flow on desktop and mobile
+- [ ] Add verified review quotes — waiting for owner-provided source
